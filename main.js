@@ -6,6 +6,20 @@ const papers=[
 ['CVPR 2026','Stabilizing Streaming Video Geometry via Dynamic Feature Normalization','Xiaoyang Lyu*, Muxin Liu*, Xiaoshan Wu, Ruicheng Wang, Yi-Hua Huang, Yang-Tian Sun, Shaoshuai Shi, Xiaojuan Qi','Depth predictions made independently for each frame can drift in scale and shift. Dynamic Feature Normalization (DyFN) keeps those predictions consistent as frames arrive, so they can be stitched into a coherent point cloud.',null,'DyFN'],
 ['AAAI 2026','ARStereo: Rethinking Monocular Geometry Priors for Zero-Shot Non-Lambertian Stereo Matching','Zhiyue Zhang*, Muxin Liu*†, Xiaoyang Lyu, Xiaojuan Qi','Reflections look different in the left and right cameras, making pixel matching ambiguous. ARStereo adapts features from a frozen monocular model to give a stereo matcher additional geometric cues.']
 ];
+const joint=['Shaoshuai Shi','Xiaojuan Qi'];
+const corresponding={
+ anygeo:joint, foundationgeo:joint, optigeo:joint,
+ survey:['Xiaojuan Qi'], dyfn:['Xiaojuan Qi'], arstereo:['Xiaojuan Qi']
+};
+function authorLine(authors,key){
+ return authors.split(', ').map(author=>{
+  const name=author.replace(/[*†]+$/,'');
+  const suffix=author.slice(name.length);
+  const label=name==='Muxin Liu'?'<strong>'+name+'</strong>':name;
+  const mail=corresponding[key].includes(name)?'<sup class="mail" title="Corresponding author" aria-label="Corresponding author">✉</sup>':'';
+  return '<span class="author">'+label+(suffix?'<sup>'+suffix+'</sup>':'')+mail+'</span>';
+ }).join(', ');
+}
 const $=s=>document.querySelector(s);
 for(const [venue,title,authors,en,id,project] of papers){
  const key=(project||'ARStereo').toLowerCase();
@@ -17,7 +31,7 @@ for(const [venue,title,authors,en,id,project] of papers){
   <article id="${key}"><a class="figure" href="${figure}" target="_blank" rel="noopener" aria-label="Open ${project||'ARStereo'} figure">
   <span>${venue}</span><img src="${figure}" alt="${project||'ARStereo'} results"></a>
   <div><h3>${key==="anygeo"?title:`<a href="${url}">${title}</a>`}</h3>
-  <p>${authors.replace('Muxin Liu','<strong>Muxin Liu</strong>')}</p>
+  <p>${authorLine(authors,key)}</p>
   <div class="actions">${links}<details><summary>Summary</summary><p>${en}</p></details></div>
   </div></article>`);
 }
