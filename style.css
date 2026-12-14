@@ -10,8 +10,8 @@ a,summary{color:#1476ae;text-decoration:none;cursor:pointer}
 a:hover,summary:hover,nav a.current{color:#075b91;text-decoration:underline;text-underline-offset:4px}
 main{display:grid;grid-template-columns:202px minmax(0,1fr);gap:clamp(26px,4vw,56px);padding-top:32px}
 aside{position:sticky;top:96px;align-self:start;font-size:14px;line-height:1.55}
-.portrait{display:block;width:184px;max-width:100%;aspect-ratio:1;cursor:zoom-in}
-.portrait img{display:block;width:100%;height:100%;border-radius:50%;border:1px solid #e5e7eb;padding:5px;object-fit:cover;object-position:center 17%}
+.portrait{display:block;width:184px;max-width:100%;aspect-ratio:1;cursor:zoom-in;border-radius:50%;overflow:hidden;border:1px solid #e5e7eb}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 17%;transform:scale(1.62);transform-origin:45% 23%}
 h1{margin:10px 0 3px;font-size:24px}
 p{margin:0 0 14px}
 .contact{display:grid;gap:9px;margin-top:20px}
