@@ -187,3 +187,17 @@ html{scroll-behavior:auto}
  .portrait{aspect-ratio:4/5;border-radius:13px}
  .portrait img{width:290%;left:-100%;top:-142%}
 }
+
+/* Keep the original photo underneath. Feather the display correction in image coordinates. */
+@supports (mask-image:radial-gradient(black, transparent)) or (-webkit-mask-image:radial-gradient(black, transparent)){
+ .portrait .portrait-tone{
+  pointer-events:none;
+  filter:saturate(.78) hue-rotate(3deg) brightness(1.025);
+  --face:radial-gradient(ellipse 2.65% 2.85% at 50.6% 50.5%,#000 52%,transparent 100%);
+  -webkit-mask-image:var(--face);
+  mask-image:var(--face);
+ }
+}
+@supports not ((mask-image:radial-gradient(black, transparent)) or (-webkit-mask-image:radial-gradient(black, transparent))){
+ .portrait-tone{display:none}
+}
