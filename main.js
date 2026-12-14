@@ -25,12 +25,12 @@ for(const [venue,title,authors,en,id,project] of papers){
  const key=(project||'ARStereo').toLowerCase();
  const figure='assets/'+key+(key==='anygeo'?'.jpg':'.png');
  const scholar='https://scholar.google.com/scholar?q='+encodeURIComponent('"'+title+'"');
- const url=id?'https://arxiv.org/abs/'+id:key==='dyfn'?'https://shawlyu.github.io/DyFN/':key==='anygeo'?figure:scholar;
- const links=id?paperLinks(id,project):key==='anygeo'?'':'<a href="'+url+'">'+(key==='dyfn'?'Project':'Scholar')+'</a>';
+ const url=id?'https://arxiv.org/abs/'+id:key==='dyfn'?'https://shawlyu.github.io/DyFN/':key==='anygeo'?'https://mx-liu6.github.io/AnyGeo-web/':scholar;
+ const links=id?paperLinks(id,project):'<a href="'+url+'">'+(project==='DyFN'||project==='AnyGeo'?'Project':'Scholar')+'</a>';
  $('#list').insertAdjacentHTML('beforeend',`
   <article id="${key}"><a class="figure" href="${figure}" target="_blank" rel="noopener" aria-label="Open ${project||'ARStereo'} figure">
   <span>${venue}</span><img src="${figure}" alt="${project||'ARStereo'} results"></a>
-  <div><h3>${key==="anygeo"?title:`<a href="${url}">${title}</a>`}</h3>
+  <div><h3><a href="${url}">${title}</a></h3>
   <p>${authorLine(authors,key)}</p>
   <div class="actions">${links}<details><summary>Summary</summary><p>${en}</p></details></div>
   </div></article>`);
