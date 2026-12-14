@@ -6,25 +6,51 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="clouds.js"></script><script defer src="main.js"></script></head>
 <body>
-<header><a class="brand" href="#about"><svg width="32" height="34" viewBox="0 0 32 34" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M16 2 30 10v15l-14 7-14-7V10zM2 10l14 8 14-8M16 18v14M9 14v7l7 4 7-4v-7M9 6l14 8"/></svg>Muxin Liu</a>
-<nav><a href="#research">Research</a><a href="#papers">Publications</a></nav></header>
+<header><nav><a href="#about">Homepage</a><a href="#about">About Me</a><a href="#news">News</a><a href="#papers">Publications</a><a href="#research">Demo</a><a href="#education">Education</a><a href="#experience">Experience</a></nav></header>
 <main id="about">
+<aside>
+<img src="assets/portrait.jpg" alt="Muxin Liu" width="170" height="170">
+<div><h1>Muxin Liu</h1>
+<p>Ph.D. Student, CVMI Lab<br>The University of Hong Kong</p>
+<div class="contact">
+<span><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Hong Kong SAR</span>
+<a href="mailto:mxliu@connect.hku.hk"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 8 10-8"/></svg>Email</a>
+<a href="https://github.com/mx-liu6"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><path d="M6 8v8m12-8c0 6-12 2-12 8"/></svg>GitHub</a>
+</div></div></aside>
+<div class="content">
 <section class="bio">
-<img width="199" height="257" src="assets/portrait.jpg" alt="Muxin Liu">
-<div><small>CVMI LAB &nbsp; / &nbsp; HKU</small><h1>Muxin Liu</h1>
-<p>I’m a PhD student in Electrical and Computer Engineering at the University of Hong Kong, advised by <a href="https://xjqi.github.io/">Prof. Xiaojuan Qi</a> in the CVMI Lab.</p>
-<p>I study how to recover 3D geometry from images and video. How can we keep depth estimates consistent as a camera moves? And how can a robot tell where a glass surface is when it sees straight through it?</p>
-<div class="links"><a href="mailto:mxliu@connect.hku.hk"><svg viewBox="0 0 20 20"><rect x="1" y="3" width="18" height="14" rx="2"/><path d="m2 5 8 6 8-6"/></svg>mxliu@connect.hku.hk</a><a href="https://github.com/mx-liu6">GitHub ↗</a></div>
-</div></section>
-<section id="research">
-<div class="stage">
+<p>Hi, I’m <strong>Muxin Liu</strong>, a Ph.D. student in the Department of Electrical and Computer Engineering at <a href="https://www.hku.hk/">The University of Hong Kong</a>. I work with <a href="https://xjqi.github.io/">Prof. Xiaojuan Qi</a> in the CVMI Lab.</p>
+<p>My research focuses on <strong>depth estimation, 3D geometry, and scene reconstruction</strong> for robotics and autonomous driving. I study how to recover metric geometry from a single image and how to keep that geometry consistent as a camera moves.</p>
+<div class="focus"><strong>Research highlights</strong>
+<p>With <a href="#foundationgeo">FoundationGeo</a>, we reconstruct a 3D scene from one photograph. <a href="#optigeo">OptiGeo</a> tackles a question that matters for robots navigating indoors: how far away is a glass door when the camera sees right through it?</p>
+<a href="#research">Explore the interactive point clouds →</a></div>
+</section>
+<section id="news"><h2>🔥 News</h2>
+<ul><li><time>Aug 2026</time> Our <a href="https://arxiv.org/abs/2608.29881">OptiGeo</a> preprint on depth estimation for transparent and reflective surfaces is now on arXiv.</li>
+<li><time>Jul 2026</time> Our <a href="https://arxiv.org/abs/2607.11588">FoundationGeo</a> preprint is available on arXiv, with <a href="https://github.com/mx-liu6/FoundationGeo">code</a> and an <a href="https://mx-liu6.github.io/FoundationGeo-web/">interactive demo</a>.</li></ul>
+</section>
+<section id="papers"><h2>📝 Publications</h2><div class="note">* Equal contribution &nbsp; · &nbsp; † Project lead</div>
+<div id="list"></div></section>
+<section id="research"><h2>🧊 Interactive Demo</h2><div class="stage">
 <canvas tabindex="0" aria-label="FoundationGeo 3D point cloud. Drag or use arrow keys."></canvas>
 <div class="caption"><small>01 / 03</small><h2>FoundationGeo</h2><p>A 3D scene from a single photograph.</p></div>
 <span class="hint">↔ Drag to rotate</span>
 <div class="tabs"><button aria-pressed="true">Indoor</button><button>Robotics</button><button>Driving</button></div>
 <button id="reset" aria-label="Reset view" title="Reset view">↺</button></div></section>
-<section id="papers"><div class="heading"><h2>Selected publications</h2><small>* Equal contribution</small></div>
-<div id="list"></div></section>
-</main>
-<footer>© 2026 Muxin Liu<a href="#about">Back to top ↑</a></footer>
-</body></html>
+
+<section id="education"><h2>📖 Education</h2>
+<ul class="timeline">
+<li><time>Jan 2025 – Present</time><strong>The University of Hong Kong</strong><br>Ph.D. student in Electrical and Computer Engineering · Advisor: Xiaojuan Qi</li>
+<li><time>Sep 2023 – Nov 2024</time><strong>The University of Hong Kong</strong><br>M.Sc.(Eng.) in Electrical and Electronic Engineering</li>
+<li><time>Sep 2017 – Jun 2021</time><strong>Southwest Jiaotong University</strong><br>B.Eng. in Automation</li>
+</ul></section>
+<section id="experience"><h2>💻 Research &amp; Industry Experience</h2>
+<ul class="timeline">
+<li><time>Aug 2025 – Present</time><strong>Voyager AI Research, DiDi</strong> · Computer vision foundation models</li>
+<li><time>Oct 2024 – Apr 2025</time><strong>SenseTime</strong> · Autonomous driving and 3D reconstruction</li>
+<li><time>Jan 2024 – Sep 2024</time><strong>The University of Hong Kong</strong> · Research assistant</li>
+<li><time>Mar 2024 – Jun 2024</time><strong>RoboSense</strong> · LiDAR point cloud algorithms</li>
+<li><time>Sep 2022 – Jul 2023</time><strong>Jingwei Hirain</strong> · Level 4 autonomous driving</li>
+</ul></section>
+<footer>© 2026 Muxin Liu<a href="#about">Back to top ↑</a></footer></div>
+</main></body></html>
