@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{--paper:#fff;--ink:#162e3e;--text:#354b59;--muted:#586d7c;--link:#086b89;--line:#dde7ea;--wash:#eff8f8;--accent:#118882;--mesh:#268f9e;scroll-padding-top:76px;scroll-behavior:smooth}
 :root.dark{color-scheme:dark;--paper:#101c26;--ink:#edf7fa;--text:#cedde4;--muted:#a0b7c5;--link:#79d5e9;--line:#293f4d;--wash:#162e38;--accent:#65d6be;--mesh:#68d2d1}
-body{margin:0;font:15px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--paper)}
+body{margin:0;font:14px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--paper)}
 button{background:none;font:inherit;color:inherit;border:0;cursor:pointer}
 a,summary{color:var(--link);cursor:pointer;text-decoration:none}
 a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
@@ -31,7 +31,7 @@ p{margin:0 0 12px}
 .contact{display:grid;gap:7px;margin-top:16px}
 .contact>*{display:flex;align-items:center;gap:9px;color:var(--ink)}
 svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.bio{font-size:15.5px}
+.bio{font-size:14px}
 h2{margin:25px 0 12px;font-size:22px;line-height:1.35;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:9px}
 ul{padding-left:1.35em;margin:0}
 li{margin:6px 0}
@@ -73,7 +73,7 @@ aside{display:flex;align-items:center;gap:18px;position:static;margin-bottom:24p
 .portrait{width:122px}
 h1{margin:0}aside p{margin-bottom:6px}
 .contact{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0}.contact span{display:none}
-.bio{font-size:15px}.timeline time{display:block;float:none;margin:0}
+.timeline time{display:block;float:none;margin:0}
 }
 @media(max-width:560px){
 article{display:block}.figure{max-width:300px;margin:8px auto 18px}
