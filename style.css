@@ -25,7 +25,7 @@ nav a.current:after,nav a:hover:after{transform:scaleX(1)}
 main{display:grid;grid-template-columns:202px minmax(0,1fr);gap:clamp(26px,4vw,56px);padding-top:32px}
 aside{position:sticky;top:96px;align-self:start;font-size:14px;line-height:1.55}
 .portrait{position:relative;display:block;width:184px;max-width:100%;aspect-ratio:1;cursor:zoom-in;border-radius:50%;overflow:hidden;border:1px solid #e5e7eb}
-.portrait img{position:absolute;width:550%;height:auto;max-width:none;left:-226%;top:-328%;image-orientation:from-image}
+.portrait img{position:absolute;width:550%;height:auto;max-width:none;left:-231%;top:-333%;image-orientation:from-image}
 h1{margin:10px 0 3px;font-size:26px}
 p{margin:0 0 14px}
 .contact{display:grid;gap:9px;margin-top:20px}
@@ -181,3 +181,9 @@ html{scroll-behavior:auto}
 }
 
 @media(max-width:350px){.bar{padding-inline:12px}nav{gap:5px}}
+
+/* Show the full portrait in the sidebar and a closer crop on small screens. */
+@media(min-width:801px){
+ .portrait{aspect-ratio:4/5;border-radius:13px}
+ .portrait img{width:290%;left:-100%;top:-142%}
+}
