@@ -38,10 +38,105 @@ for(const [venue,title,authors,en,id,project] of papers){
 function paperLinks(id,name){
  return '<a href="https://arxiv.org/abs/'+id+'">Paper</a><a href="https://mx-liu6.github.io/'+name+'-web/">Project</a><a href="https://github.com/mx-liu6/'+name+'">Code</a>';
 }
-const navLinks=[...document.querySelectorAll('nav a')].slice(1);
-function updateNavigation(){
- const current=navLinks.filter(link=>$(link.hash).getBoundingClientRect().top<=110).pop()||navLinks[0];
- for(const link of navLinks)link.classList.toggle('current',link===current);
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const theme=$('#theme');
+function setTheme(dark){
+ document.documentElement.classList.toggle('dark',dark);
+ theme.setAttribute('aria-pressed',String(dark));
 }
-window.addEventListener('scroll',updateNavigation,{passive:true});
+try{setTheme(localStorage.getItem('appearance')==='dark')}catch{}
+theme.onclick=()=>{
+ setTheme(!document.documentElement.classList.contains('dark'));
+ try{localStorage.setItem('appearance',document.documentElement.classList.contains('dark')?'dark':'light')}catch{}
+};
+
+const navLinks=[...document.querySelectorAll('nav a')];
+let active,queued=false;
+function updateNavigation(){
+ queued=false;
+ const length=document.documentElement.scrollHeight-innerHeight;
+ const fraction=Math.min(1,Math.max(0,scrollY/Math.max(1,length)));
+ $('#progress').style.transform='scaleX('+fraction+')';
+ const current=fraction>=.999?navLinks.at(-1):navLinks.filter(link=>$(link.hash).getBoundingClientRect().top<=114).pop()||navLinks[0];
+ if(current===active)return;
+ active=current;
+ for(const link of navLinks){
+  link.classList.toggle('current',link===current);
+  if(link===current)link.setAttribute('aria-current','location');
+  else link.removeAttribute('aria-current');
+ }
+ const nav=$('nav');
+ if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=current.getBoundingClientRect().left-nav.getBoundingClientRect().left-(nav.clientWidth-current.clientWidth)/2;
+}
+function scheduleNavigation(){
+ if(!queued){queued=true;requestAnimationFrame(updateNavigation)}
+}
+window.addEventListener('scroll',scheduleNavigation,{passive:true});
+new ResizeObserver(scheduleNavigation).observe(document.body);
 updateNavigation();
+
+const viewer=$('#viewer'),figures=[...document.querySelectorAll('.figure')];
+let selected=0;
+function showFigure(index){
+ selected=(index+figures.length)%figures.length;
+ const figure=figures[selected],src=figure.getAttribute('href');
+ $('#photo').src=src;
+ $('#photo').alt=figure.querySelector('img').alt;
+ $('#caption').textContent=figure.closest('article').querySelector('h3').textContent;
+ $('#position').textContent=(selected+1)+' / '+figures.length;
+ $('#original').href=src;
+ if(!viewer.open)viewer.showModal();
+ if(!reduced.matches)$('#photo').animate([{opacity:.3},{opacity:1}],{duration:200});
+}
+figures.forEach((figure,index)=>figure.onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!viewer.showModal)return;
+ e.preventDefault();showFigure(index);
+});
+$('#prev').onclick=()=>showFigure(selected-1);
+$('#next').onclick=()=>showFigure(selected+1);
+$('#close').onclick=()=>viewer.close();
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+viewer.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft')showFigure(selected-1);
+ if(e.key==='ArrowRight')showFigure(selected+1);
+});
+
+const reveal=new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  entry.target.classList.add('arrive');reveal.unobserve(entry.target);
+ }
+},{threshold:.08});
+document.querySelectorAll('article,.timeline li,.career li').forEach(el=>reveal.observe(el));
+
+// Project a height field onto the header illustration. Only redraw while settling.
+const mesh=$('#mesh'),feature=$('.focus');
+const field=Array.from({length:33},(_,j)=>Array.from({length:69},(_,i)=>{
+ const x=(i-34)/29,z=(j-16)/15;
+ const peak=(a,b,r)=>Math.exp(-((x-a)**2+(z-b)**2)/r);
+ const y=1.15*peak(-.23,-.12,.18)+.67*peak(.5,.15,.125)+.39*peak(-.77,.45,.12)+.075*Math.sin(x*6+z*4);
+ return [x,y,z];
+}));
+let target=0,angle=-.12,frame=0;
+function draw(){
+ frame=0;
+ angle+=.11*(target-angle);
+ const c=Math.cos(angle),s=Math.sin(angle);
+ const rows=field.map(row=>row.map(([x,y,z])=>[(174+132*(c*x-s*z)).toFixed(1),(132+43*(s*x+c*z)-84*y).toFixed(1)].join(',')));
+ let lines='';
+ for(const row of rows)lines+='M'+row.join('L');
+ let cross='';
+ for(let i=0;i<rows[0].length;i+=2)cross+='M'+rows.map(r=>r[i]).join('L');
+ mesh.innerHTML='<path opacity=".72" d="'+lines+'"/><path opacity=".32" d="'+cross+'"/>';
+ if(Math.abs(target-angle)>.001)frame=requestAnimationFrame(draw);
+}
+function rotate(value){
+ if(reduced.matches)return;
+ target=value;
+ if(!frame)frame=requestAnimationFrame(draw);
+}
+feature.addEventListener('pointermove',e=>{
+ if(e.pointerType==='mouse')rotate((e.clientX-feature.getBoundingClientRect().left)/feature.clientWidth*.5-.37);
+});
+feature.addEventListener('pointerleave',()=>rotate(-.12));
+target=angle;draw();

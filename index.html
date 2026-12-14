@@ -6,10 +6,10 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="zones.js"></script><script defer src="visits.js"></script><script defer src="main.js"></script></head>
 <body>
-<header><nav><a href="#about">Homepage</a><a href="#about">About Me</a><a href="#news">News</a><a href="#papers">Publications</a><a href="#education">Education</a><a href="#experience">Experience</a></nav></header>
+<header><div class="bar"><a href="#about" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>Muxin Liu</a><nav aria-label="Main"><a href="#about">About Me</a><a href="#news">News</a><a href="#papers">Publications</a><a href="#education">Education</a><a href="#experience">Experience</a></nav><button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle color theme"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></div><div id="progress"></div></header>
 <main id="about">
 <aside>
-<a class="portrait" href="assets/portrait.jpg" target="_blank" rel="noopener" aria-label="Open original portrait of Muxin Liu" title="View original photo"><img src="assets/portrait.jpg" alt="Muxin Liu" width="945" height="1221"></a>
+<a class="portrait" href="assets/portrait.jpg" target="_blank" rel="noopener" aria-label="Open original portrait of Muxin Liu" title="View original photo"><img src="assets/portrait.jpg" alt="Muxin Liu" width="3024" height="4032" fetchpriority="high"></a>
 <div><h1>Muxin Liu</h1>
 <p>Ph.D. Student, CVMI Lab<br>The University of Hong Kong</p>
 <div class="contact">
@@ -25,9 +25,9 @@
 <section class="bio">
 <p>Hi, I’m <strong>Muxin Liu</strong>, a Ph.D. student in the Department of Electrical and Computer Engineering at <a href="https://www.hku.hk/">The University of Hong Kong</a>. I am supervised by <a href="https://xjqi.github.io/">Prof. Xiaojuan Qi</a> in the CVMI Lab.</p>
 <p>My research focuses on <strong>depth estimation, 3D geometry, and scene reconstruction</strong> for robotics and autonomous driving. I study how to recover metric geometry from a single image and how to keep that geometry consistent as a camera moves.</p>
-<div class="focus"><strong>Research highlights</strong>
+<div class="focus"><svg id="mesh" viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg><div><strong>Research highlights</strong>
 <p><a href="#anygeo">AnyGeo</a> reconstructs a scene as video frames arrive. <a href="#foundationgeo">FoundationGeo</a> recovers metric geometry from a single photograph, and <a href="#optigeo">OptiGeo</a> estimates depth on glass and reflective surfaces.</p>
-<a href="#survey">Read our overview of monocular depth estimation →</a></div>
+<a href="#survey">Read our overview of monocular depth estimation <span>→</span></a></div></div>
 </section>
 <section id="news"><h2>🔥 News</h2>
 <ul class="news-list">
@@ -37,15 +37,15 @@
 <li><time datetime="2026-02">2026.02</time> <span aria-hidden="true">🎉🎉</span> Our paper on consistent depth estimation in streaming video (<a href="#dyfn"><em>Stabilizing Streaming Video Geometry via Dynamic Feature Normalization</em></a>) was accepted at <strong>CVPR’26</strong>!</li>
 </ul>
 </section>
-<section id="papers"><h2>📝 Publications</h2><div class="note"><span>* Equal contribution</span><span>† Project lead</span><span><span class="mail">✉</span> Corresponding author</span></div>
+<section id="papers"><h2>Publications</h2><div class="note"><span>* Equal contribution</span><span>† Project lead</span><span><span class="mail">✉</span> Corresponding author</span></div>
 <div id="list"></div></section>
-<section id="education"><h2>📖 Education</h2>
+<section id="education"><h2>Education</h2>
 <ul class="timeline">
 <li><time>Jan 2025 – Present</time><strong>The University of Hong Kong</strong><br>Ph.D. student in Electrical and Computer Engineering · Advisor: Xiaojuan Qi</li>
 <li><time>Sep 2023 – Nov 2024</time><strong>The University of Hong Kong</strong><br>M.Sc.(Eng.) in Electrical and Electronic Engineering</li>
 <li><time>Sep 2017 – Jun 2021</time><strong>Southwest Jiaotong University</strong><br>B.Eng. in Automation</li>
 </ul></section>
-<section id="experience"><h2>💻 Research &amp; Industry Experience</h2>
+<section id="experience"><h2>Research &amp; Industry Experience</h2>
 <ol class="career">
 <li style="--tone:#b84d09"><div class="orgmark" aria-hidden="true">DiDi</div><div><h3>Voyager AI Research, DiDi</h3><div>Algorithm Intern</div><p>Computer vision foundation models</p></div><div class="when"><time>Aug 2025 – Present</time><span>Guangzhou</span></div></li>
 <li style="--tone:#245da0"><div class="orgmark" aria-hidden="true">ST</div><div><h3>SenseTime</h3><div>Algorithm Intern</div><p>End-to-end autonomous driving and 3D reconstruction</p></div><div class="when"><time>Oct 2024 – Apr 2025</time><span>Shanghai</span></div></li>
@@ -54,4 +54,9 @@
 <li style="--tone:#845597"><div class="orgmark" aria-hidden="true">JH</div><div><h3>Jingwei Hirain</h3><div>Autonomous Systems Intern</div><p>Level 4 autonomous driving</p></div><div class="when"><time>Sep 2022 – Jul 2023</time><span>Tianjin</span></div></li>
 </ol></section>
 <footer>© 2026 Muxin Liu<a href="#about">Back to top ↑</a></footer></div>
-</main></body></html>
+</main>
+<dialog id="viewer" aria-labelledby="caption">
+<div class="viewer-bar"><span id="caption"></span><button id="close" aria-label="Close figure" autofocus>×</button></div>
+<div class="slide"><img alt="" id="photo"></div>
+<div class="viewer-bar"><button id="prev" aria-label="Previous figure">←</button><span id="position"></span><button id="next" aria-label="Next figure">→</button><a target="_blank" rel="noopener" id="original">Original ↗</a></div>
+</dialog></body></html>
