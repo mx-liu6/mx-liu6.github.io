@@ -185,7 +185,7 @@ html{scroll-behavior:auto}
 /* Show the full portrait in the sidebar and a closer crop on small screens. */
 @media(min-width:801px){
  .portrait{aspect-ratio:4/5;border-radius:13px}
- .portrait img{width:290%;left:-100%;top:-142%}
+ .portrait img{width:290%;left:-100%;top:-138%}
 }
 
 /* Keep the original photo underneath. Feather the display correction in image coordinates. */
