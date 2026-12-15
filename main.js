@@ -8,7 +8,7 @@ const papers=[
 ];
 const collaborations=[
  // Use the paper byline for author order. Include public papers even when code is unavailable.
- ['arXiv 2026','RGB Anchors, Event Updates: High-Rate Streaming Metric Depth with Geometry Foundation Models','Tianbo Liu, Muxin Liu, Tao Wan, Xiaojun Qi',null,'2612.14208','RGBAnchors'],
+ ['arXiv 2026','RGB Anchors, Event Updates: High-Rate Streaming Metric Depth with Geometry Foundation Models','Tianbo Liu, Muxin Liu, Tao Wan, Xiaojuan Qi',null,'2612.14208','RGBAnchors'],
  ['arXiv 2026','LiFR v2: Completion-Augmented Event Propagation for High-Rate Dense Prediction','Tao Wan*, Xiaoshan Wu*†, Yifei Yu, Bo Wang, Xiaoyang Lyu, Muxin Liu, Aoxuan Pan, Zhongrui Wang, Xiaojuan Qi','LiFR v2 uses events between RGB frames to update depth and semantic predictions, including in regions that have just come into view.','2609.25803','LiFR'],
  ['arXiv 2026','PhysEditBench: A Protocol-Conditioned Benchmark for Dense Physical-Map Prediction with Image Editors','Jiaxin Yang*, Yu Hou*, Muxin Liu, Weixuan Liu, Ze Yuan, Zeming Chen, Zhongrui Wang, Xiaojuan Qi','PhysEditBench tests how accurately image editors can predict depth, surface normals, albedo, roughness and metallic properties from one image. Each task specifies the inputs, output format and scoring method.','2605.13493','PhysEditBench']
 ];
@@ -24,6 +24,7 @@ const joint=['Shaoshuai Shi','Xiaojuan Qi'];
 const corresponding={
  anygeo:joint, foundationgeo:joint, optigeo:joint,
  survey:['Xiaojuan Qi'], dyfn:['Xiaojuan Qi'], arstereo:['Xiaojuan Qi'], lifr:['Zhongrui Wang','Xiaojuan Qi'],
+ rgbanchors:['Xiaojuan Qi'],
  physeditbench:['Zhongrui Wang','Xiaojuan Qi']
 };
 function authorLine(authors,key){
