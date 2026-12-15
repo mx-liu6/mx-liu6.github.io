@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="zones.js"></script><script defer src="visits.js"></script><script defer src="main.js"></script></head>
 <body>
-<header><div class="bar"><a href="#about" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>Muxin Liu</a><nav aria-label="Main"><a href="#about">About Me</a><a href="#news">News</a><a href="#papers">Publications</a><a href="#education">Education</a><a href="#experience">Experience</a></nav><button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle color theme"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></div><div id="progress"></div></header>
+<header><div class="bar"><a href="#about" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>Muxin Liu</a><nav aria-label="Main"><a href="#about">About Me</a><a href="#news">News</a><a href="#papers">Publications</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#coauthors">Co-authored</a></nav><button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle color theme"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></div><div id="progress"></div></header>
 <main id="about">
 <aside>
 <a class="portrait" href="assets/portrait.jpg" target="_blank" rel="noopener" aria-label="Open original portrait of Muxin Liu" title="View original photo"><img src="assets/portrait.jpg" alt="Muxin Liu" width="3024" height="4032" fetchpriority="high"><img class="portrait-tone" alt="" aria-hidden="true" src="assets/portrait.jpg" width="3024" height="4032"></a>
@@ -31,13 +31,14 @@
 </section>
 <section id="news"><h2>🔥 News</h2>
 <ul class="news-list">
+<li><time datetime="2026-12">2026.12</time> <span aria-hidden="true">🎉🎉</span> Our <strong>AAAI’27</strong> paper on stereo matching for reflective and transparent surfaces (<a href="#arstereo"><em>ARStereo</em></a>) is now on arXiv. We’ve released the code and dataset!</li>
 <li><time datetime="2026-09">2026.09</time> <span aria-hidden="true">🎉🎉</span> Our paper on depth estimation for transparent and reflective surfaces (<a href="#optigeo"><em>OptiGeo</em></a>) was accepted at <strong>CoRL’26</strong>!</li>
 <li><time datetime="2026-09">2026.09</time> <span aria-hidden="true">🎉🎉</span> Our survey (<a href="#survey"><em>Monocular Depth Estimation from a Single Image: Progress and Opportunities</em></a>) was accepted for publication in <strong>Computational Visual Media (CVMJ)</strong>!</li>
 <li><time datetime="2026-06">2026.06</time> <span aria-hidden="true">🎉🎉</span> Our paper on recovering metric 3D geometry from a single image (<a href="#foundationgeo"><em>FoundationGeo</em></a>) was accepted at <strong>ECCV’26</strong>!</li>
 <li><time datetime="2026-02">2026.02</time> <span aria-hidden="true">🎉🎉</span> Our paper on consistent depth estimation in streaming video (<a href="#dyfn"><em>Stabilizing Streaming Video Geometry via Dynamic Feature Normalization</em></a>) was accepted at <strong>CVPR’26</strong>!</li>
 </ul>
 </section>
-<section id="papers"><h2>Publications</h2><div class="note"><span>* Equal contribution</span><span>† Project lead</span><span><span class="mail">✉</span> Corresponding author</span></div>
+<section id="papers"><h2>First &amp; Co-first Author Papers</h2><div class="note"><span>* Equal contribution</span><span>† Project lead</span><span><span class="mail">✉</span> Corresponding author</span></div>
 <div id="list"></div></section>
 <section id="education"><h2>Education</h2>
 <ul class="timeline">
@@ -53,6 +54,8 @@
 <li style="--tone:#414aa8"><div class="orgmark robosense" aria-hidden="true"><img src="assets/robosense.png" alt=""></div><div><h3>RoboSense</h3><div>LiDAR Systems Intern</div><p>Point cloud algorithms</p></div><div class="when"><time>Mar 2024 – Jun 2024</time><span>Shenzhen</span></div></li>
 <li style="--tone:#845597"><div class="orgmark hirain" aria-hidden="true"><img src="assets/hirain.png" alt=""></div><div><h3>Jingwei Hirain</h3><div>Autonomous Systems Intern</div><p>Level 4 autonomous driving</p></div><div class="when"><time>Sep 2022 – Jul 2023</time><span>Tianjin</span></div></li>
 </ol></section>
+<section id="coauthors"><h2>Co-authored Papers</h2>
+<div id="collaborations"></div></section>
 <footer>© 2026 Muxin Liu<a href="#about">Back to top ↑</a></footer></div>
 </main>
 <dialog id="viewer" aria-labelledby="caption">

@@ -209,3 +209,7 @@ html{scroll-behavior:auto}
 @media(max-width:590px){.career li:not(:last-child)::after{left:41px}.orgmark{padding:0 6px}.career h3{font-size:16px}}
 
 @media(max-width:590px){.career .when{display:flex;flex-wrap:wrap;gap:2px 10px}.career .when time{margin:0}}
+
+#collaborations article{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:16px}
+#collaborations .venue{display:inline-block;background:var(--wash);color:var(--link);padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+@media(max-width:700px){#collaborations article{display:block}#collaborations .venue{margin-bottom:8px}}
