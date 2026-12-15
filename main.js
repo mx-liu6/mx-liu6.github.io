@@ -7,8 +7,8 @@ const papers=[
 ['AAAI 2027','ARStereo: Rethinking Monocular Geometry Priors for Zero-Shot Non-Lambertian Stereo Matching','Zhiyue Zhang*, Muxin Liu*†, Xiaoyang Lyu, Xiaojuan Qi','Reflections look different in the left and right cameras, making pixel matching ambiguous. ARStereo adapts features from a frozen monocular model to give a stereo matcher additional geometric cues.','2612.21621','ARStereo']
 ];
 const collaborations=[
- // Use the paper byline for author order. Only entries with verified code are displayed.
- ['arXiv 2026','RGB Anchors, Event Updates: High-Rate Streaming Metric Depth with Geometry Foundation Models','Tianbo Liu, Muxin Liu, Tao Wan, Xiaojun Qi','A geometry model estimates metric depth from RGB frames. Between frames, a recurrent network uses events to update the depth map.','2612.14208','RGBAnchors'],
+ // Use the paper byline for author order. RGB Anchors is the sole paper-only exception.
+ ['arXiv 2026','RGB Anchors, Event Updates: High-Rate Streaming Metric Depth with Geometry Foundation Models','Tianbo Liu, Muxin Liu, Tao Wan, Xiaojun Qi',null,'2612.14208','RGBAnchors'],
  ['arXiv 2026','LiFR v2: Completion-Augmented Event Propagation for High-Rate Dense Prediction','Tao Wan*, Xiaoshan Wu*†, Yifei Yu, Bo Wang, Xiaoyang Lyu, Muxin Liu, Aoxuan Pan, Zhongrui Wang, Xiaojuan Qi','LiFR v2 uses events between RGB frames to update depth and semantic predictions, including in regions that have just come into view.','2609.25803','LiFR']
 ];
 const resources={
@@ -42,16 +42,17 @@ function renderPapers(container,entries,showFigure){
   const links=Object.entries(urls).map(([label,href])=>`<a href="${href}">${label}</a>`).join('');
   const preview=showFigure?`<a class="figure" href="${figure}" target="_blank" rel="noopener" aria-label="Open ${project} figure">
     <span>${venue}</span><img src="${figure}" alt="${project} results"></a>`:`<span class="venue">${venue}</span>`;
+  const summary=en?`<details><summary>Summary</summary><p>${en}</p></details>`:'';
   container.insertAdjacentHTML('beforeend',`
    <article id="${key}">${preview}
    <div><h3><a href="${urls.Paper||urls.Project}">${title}</a></h3>
    <p>${authorLine(authors,key)}</p>
-   <div class="actions">${links}<details><summary>Summary</summary><p>${en}</p></details></div>
+   <div class="actions">${links}${summary}</div>
    </div></article>`);
  }
 }
 renderPapers($('#list'),papers,true);
-renderPapers($('#collaborations'),collaborations.filter(entry=>resources[entry[5]]?.Code),false);
+renderPapers($('#collaborations'),collaborations.filter(([,,,,,project])=>project==='RGBAnchors'||resources[project]?.Code),false);
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const theme=$('#theme');
