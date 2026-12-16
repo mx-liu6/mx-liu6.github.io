@@ -80,14 +80,6 @@ article{display:block}.figure{max-width:300px;margin:8px auto 18px}
 h2{font-size:20px}.portrait{width:clamp(94px,27vw,114px)}aside{gap:13px}
 aside{font-size:14px}aside>div{flex:1;min-width:135px}.contact>*{gap:5px}
 }
-.visitors{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
-.visitors h2{font-size:15px;margin:0 0 9px;padding:0;border:0}
-#map{display:block;width:100%;height:auto;border:0;background:#f3f8fb;border-radius:8px;stroke:none;fill:none;margin-bottom:8px}
-#pins circle{fill:#ec714b;stroke:#fff;stroke-width:1.5}
-.visitors summary{font-size:13px;font-weight:bold}
-.visitors small{display:block;color:var(--muted);margin-top:4px}
-#regions{font-size:12px;max-height:100px;overflow:auto}
-#regions div{display:flex;justify-content:space-between}
 .career{list-style:none;margin:0;padding:0}
 .career li{position:relative;display:grid;grid-template-columns:108px minmax(0,1fr) auto;gap:20px;align-items:start;padding:15px 0;margin:0}
 .career li:not(:last-child)::after{content:"";position:absolute;left:53px;width:1px;background:var(--line);top:74px;bottom:-9px}
@@ -103,11 +95,9 @@ aside{font-size:14px}aside>div{flex:1;min-width:135px}.contact>*{gap:5px}
 .career li:first-child time::before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px;vertical-align:2px}
 @media(min-width:801px){aside{max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:thin}}
 @media(max-width:800px){
-aside{flex-wrap:wrap}.visitors{margin:0 0 0 auto;width:176px;border:0;padding:0}
+aside{flex-wrap:wrap}
 }
 @media(max-width:590px){
-.visitors{display:grid;width:100%;grid-template-columns:42% 1fr;column-gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
-#map{grid-area:1/1/4/2;margin:0}.visitors h2{margin:0}
 .career li{grid-template-columns:84px minmax(0,1fr);gap:6px 12px}.when{grid-column:2;text-align:left;font-size:13px}.when time{display:inline;margin-right:10px}
 }
 h1,h2,h3,strong{color:var(--ink)}
@@ -123,10 +113,6 @@ h1,h2{letter-spacing:-.035em}
 #mesh{position:absolute;right:0;top:0;width:35%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 28%);stroke:var(--mesh);stroke-width:.8;fill:none}
 .contact a,.orgmark,.figure img{transition:transform .24s,color .24s,box-shadow .24s}
 .contact a:hover{transform:translateX(3px);color:var(--link);text-decoration:none}
-.visitors #map{background:var(--wash)}
-.dark #map image{opacity:.64}
-#pins circle{animation:pin .7s ease-out}
-@keyframes pin{from{stroke-width:12;stroke-opacity:.1}}
 .news-list{padding:0;list-style:none;font-size:14px}
 .news-list li{position:relative;padding-left:78px;margin:9px 0}
 .news-list time{position:absolute;left:0;top:3px;font:italic 14px Georgia,serif}
@@ -228,8 +214,6 @@ h1{font: bold 28px/1.16 var(--display);letter-spacing:-.045em;margin:14px 0 6px}
 aside p{color:var(--muted)}
 .contact svg{stroke:var(--accent);stroke-width:1.65}
 .contact a{font-weight:550}
-.visitors h2{letter-spacing:-.015em}
-#map{border:1px solid var(--line)}
 .portrait{border-color:var(--line)}
 .bio>p{max-width:none;line-height:1.72}
 .bio>p:first-child strong{font-weight:700}
