@@ -313,3 +313,6 @@ article p{font-size:13.5px;line-height:1.65;color:var(--muted)}
  nav a{font-size:12px;justify-content:center}
  html{scroll-padding-top:116px}
 }
+
+.venues{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+.venues li{margin:0;padding:5px 14px;border-radius:6px;background:var(--wash);color:var(--link);font-size:13px;font-weight:600;letter-spacing:.025em}
